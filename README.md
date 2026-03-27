@@ -1,0 +1,1 @@
+# Partnership-Vendor-Lifecycle-Intelligence
