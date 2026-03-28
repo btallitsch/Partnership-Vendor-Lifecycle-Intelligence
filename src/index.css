@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-base: #0a0d14;
+  --bg-surface: #0f1320;
+  --bg-card: #141928;
+  --bg-hover: #1a2133;
+  --bg-active: #1f2a42;
+  --border: #1e2840;
+  --border-accent: #2a3a5c;
+  --text-primary: #e8edf8;
+  --text-secondary: #7a8aaa;
+  --text-muted: #4a5570;
+  --amber: #f5a623;
+  --amber-dim: #7a5212;
+  --amber-glow: rgba(245, 166, 35, 0.12);
+  --green: #22c55e;
+  --green-dim: #14532d;
+  --green-glow: rgba(34, 197, 94, 0.1);
+  --red: #ef4444;
+  --red-dim: #7f1d1d;
+  --red-glow: rgba(239, 68, 68, 0.12);
+  --blue: #3b82f6;
+  --blue-dim: #1e3a6e;
+  --blue-glow: rgba(59, 130, 246, 0.1);
+  --purple: #a855f7;
+  --gray: #6b7280;
+  --sidebar-width: 240px;
+  --header-height: 60px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+html, body, #root { height: 100%; background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.animate-fade { animation: fadeIn 0.3s ease both; }
+.animate-slide { animation: slideIn 0.25s ease both; }
+.mono { font-family: var(--font-mono); }
+.display { font-family: var(--font-display); }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+button.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius); font-family: var(--font-body); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s ease; border: none; outline: none; }
+button.btn-primary { background: var(--amber); color: #000; }
+button.btn-primary:hover { background: #e59520; }
+button.btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+button.btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-accent); }
+button.btn-danger { background: var(--red-glow); color: var(--red); border: 1px solid var(--red-dim); }
+button.btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
+
+input, textarea, select { background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary); font-family: var(--font-body); font-size: 13px; padding: 8px 12px; width: 100%; outline: none; transition: border-color 0.15s; }
+input:focus, textarea:focus, select:focus { border-color: var(--amber); background: var(--bg-surface); }
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+select option { background: var(--bg-card); }
+
+label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
